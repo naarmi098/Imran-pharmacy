@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock | Imran Pharmacy</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">💊</div>
+            <div>
+                <h2>Imran Pharmacy</h2>
+                <p>Management System</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="index.html">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="medicines.html">
+                <span>💊</span> Medicines
+            </a>
+
+            <a href="customers.html">
+                <span>👥</span> Customers
+            </a>
+
+            <a href="sales.html">
+                <span>🛒</span> Sales
+            </a>
+
+            <a href="orders.html">
+                <span>📦</span> Orders
+            </a>
+
+            <a href="stock.html" class="active">
+                <span>🏪</span> Stock Management
+            </a>
+
+            <p class="menu-heading other-heading">OTHER</p>
+
+            <a href="#">
+                <span>⚙️</span> Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+            <div>
+                <h2>Stock Management</h2>
+                <p>Monitor medicine inventory</p>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Stock Overview</h1>
+                    <p>Monitor available medicine quantities.</p>
+                </div>
+
+                <a href="medicines.html" class="primary-btn">
+                    Manage Medicines
+                </a>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Total Medicine Types</h3>
+                    <h2 id="stockMedicineTypes">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Stock Units</h3>
+                    <h2 id="totalStockUnits">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Low Stock Items</h3>
+                    <h2 id="lowStockCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Out of Stock</h3>
+                    <h2 id="outOfStockCount">0</h2>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="page-heading">
+                    <div>
+                        <h2>Medicine Stock</h2>
+                        <p>Current inventory information</p>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+
+                    <input
+                        type="text"
+                        id="stockSearch"
+                        placeholder="Search medicine..."
+                    >
+
+                    <select id="stockFilter" class="filter-select">
+                        <option value="">All Stock</option>
+                        <option value="available">Available</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medicine ID</th>
+                                <th>Medicine Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Stock Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="stockTableBody">
+                            <tr>
+                                <td colspan="6">
+                                    Loading stock information...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

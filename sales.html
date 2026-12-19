@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales | Imran Pharmacy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-capsules"></i>
+            </div>
+            <div>
+                <h2>Imran Pharmacy</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="medicines.html" class="nav-link">
+                <i class="fa-solid fa-pills"></i>
+                <span>Medicines</span>
+            </a>
+
+            <a href="customers.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="sales.html" class="nav-link active">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Sales</span>
+            </a>
+
+            <a href="orders.html" class="nav-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Orders</span>
+            </a>
+
+            <a href="stock.html" class="nav-link">
+                <i class="fa-solid fa-warehouse"></i>
+                <span>Stock Management</span>
+            </a>
+
+            <p class="menu-title other-menu">OTHER</p>
+
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="admin-profile">
+                <div class="admin-avatar">IM</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <span>Pharmacy Admin</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Sales</h2>
+                    <p>Manage pharmacy sales transactions</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-user">
+                    <div class="admin-avatar">IM</div>
+                    <div class="user-info">
+                        <h4>Imran</h4>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- SALES CONTENT -->
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Sales Management</h1>
+                    <p>Record and monitor pharmacy sales.</p>
+                </div>
+
+                <button class="primary-btn" id="addSaleBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Record New Sale
+                </button>
+            </div>
+
+            <!-- SALES STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <span class="stat-label">Total Transactions</span>
+                    </div>
+                    <h2 id="totalTransactions">0</h2>
+                    <p>Recorded sales</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <span class="stat-label">Total Revenue</span>
+                    </div>
+                    <h2 id="salesRevenue">KES 0</h2>
+                    <p>Total recorded revenue</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-calendar-day"></i>
+                        </div>
+                        <span class="stat-label">Today's Sales</span>
+                    </div>
+                    <h2 id="todaySales">0</h2>
+                    <p>Transactions today</p>
+                </div>
+
+            </div>
+
+            <!-- SALES TABLE -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>All Sales</h3>
+                        <p>Recent pharmacy transactions</p>
+                    </div>
+
+                    <span id="salesCount">0 Transactions</span>
+                </div>
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="search"
+                            id="salesSearch"
+                            placeholder="Search sales or customers..."
+                        >
+                    </div>
+
+                    <select id="salesStatusFilter" class="filter-select">
+                        <option value="">All Status</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sale ID</th>
+                                <th>Medicine</th>
+                                <th>Customer</th>
+                                <th>Quantity</th>
+                                <th>Total (KES)</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="salesTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-message">
+                                    Loading sales...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2026 Imran Pharmacy. All rights reserved.</p>
+                <p>Sales Management</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- RECORD SALE MODAL -->
+<div class="modal-overlay" id="saleModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h3>Record New Sale</h3>
+                <p>Enter transaction details below.</p>
+            </div>
+
+            <button class="modal-close" id="closeSaleModal" aria-label="Close">
+                &times;
+            </button>
+        </div>
+
+        <form id="saleForm">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="saleCustomer">Select Customer</label>
+                    <select id="saleCustomer" required>
+                        <option value="">Choose customer</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="saleMedicine">Select Medicine</label>
+                    <select id="saleMedicine" required>
+                        <option value="">Choose medicine</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="saleQuantity">Quantity</label>
+                    <input type="number" id="saleQuantity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="salePrice">Unit Price (KES)</label>
+                    <input type="number" id="salePrice" min="0.01" step="0.01" readonly required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="saleTotal">Total Amount (KES)</label>
+                    <input type="number" id="saleTotal" readonly>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="salePaymentStatus">Payment Status</label>
+                    <select id="salePaymentStatus" required>
+                        <option value="Completed">Completed</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelSaleBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Sale
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

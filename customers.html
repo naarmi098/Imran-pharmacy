@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | Imran Pharmacy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-capsules"></i>
+            </div>
+            <div>
+                <h2>Imran Pharmacy</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="medicines.html" class="nav-link">
+                <i class="fa-solid fa-pills"></i>
+                <span>Medicines</span>
+            </a>
+
+            <a href="customers.html" class="nav-link active">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+            </a>
+
+            <a href="sales.html" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Sales</span>
+            </a>
+
+            <a href="orders.html" class="nav-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Orders</span>
+            </a>
+
+            <a href="stock.html" class="nav-link">
+                <i class="fa-solid fa-warehouse"></i>
+                <span>Stock Management</span>
+            </a>
+
+            <p class="menu-title other-menu">OTHER</p>
+
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="admin-profile">
+                <div class="admin-avatar">IM</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <span>Pharmacy Admin</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Customers</h2>
+                    <p>Manage pharmacy customers</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-user">
+                    <div class="admin-avatar">IM</div>
+
+                    <div class="user-info">
+                        <h4>Imran</h4>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- CUSTOMERS BODY -->
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Customer Management</h1>
+                    <p>Manage and organize your pharmacy customers.</p>
+                </div>
+
+                <button class="primary-btn" id="addCustomerBtn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Add Customer
+                </button>
+
+            </div>
+
+            <!-- CUSTOMER STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="stat-label">Total Customers</span>
+                    </div>
+
+                    <h2 id="totalCustomerCount">0</h2>
+                    <p>Registered customers</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <span class="stat-label">Active Customers</span>
+                    </div>
+
+                    <h2 id="activeCustomerCount">0</h2>
+                    <p>Customers with recorded sales</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <span class="stat-label">New Customers</span>
+                    </div>
+
+                    <h2 id="newCustomerCount">0</h2>
+                    <p>Customers registered this month</p>
+                </div>
+
+            </div>
+
+            <!-- CUSTOMER TABLE -->
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>All Customers</h3>
+                        <p>Complete list of registered customers</p>
+                    </div>
+
+                    <span id="customerCount">0 Customers</span>
+
+                </div>
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="customerSearch"
+                            placeholder="Search customer name or phone..."
+                        >
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Customer Name</th>
+                                <th>Phone Number</th>
+                                <th>Email Address</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customersTableBody">
+
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Loading customers...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2026 Imran Pharmacy. All rights reserved.</p>
+                <p>Customer Management</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ADD / EDIT CUSTOMER MODAL -->
+<div class="modal-overlay" id="customerModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h3 id="customerModalTitle">Add New Customer</h3>
+                <p>Enter customer information below.</p>
+            </div>
+
+            <button class="modal-close" id="closeCustomerModal" aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="customerForm">
+
+            <input type="hidden" id="customerId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="customerName">Customer Name</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        placeholder="e.g. 0712345678"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="customerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        placeholder="example@email.com"
+                    >
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelCustomerBtn"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Customer
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

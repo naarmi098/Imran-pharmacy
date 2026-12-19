@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicines | Imran Pharmacy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-capsules"></i></div>
+            <div>
+                <h2>Imran Pharmacy</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+            </a>
+            <a href="medicines.html" class="nav-link active">
+                <i class="fa-solid fa-pills"></i><span>Medicines</span>
+            </a>
+            <a href="customers.html" class="nav-link">
+                <i class="fa-solid fa-users"></i><span>Customers</span>
+            </a>
+            <a href="sales.html" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i><span>Sales</span>
+            </a>
+            <a href="orders.html" class="nav-link">
+                <i class="fa-solid fa-box"></i><span>Orders</span>
+            </a>
+            <a href="stock.html" class="nav-link">
+                <i class="fa-solid fa-warehouse"></i><span>Stock Management</span>
+            </a>
+
+            <p class="menu-title other-menu">OTHER</p>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-gear"></i><span>Settings</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="admin-profile">
+                <div class="admin-avatar">IM</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <span>Pharmacy Admin</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h2>Medicines</h2>
+                    <p>Manage your pharmacy medicines</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-user">
+                    <div class="admin-avatar">IM</div>
+                    <div class="user-info">
+                        <h4>Imran</h4>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Medicine Inventory</h1>
+                    <p>Add, update and manage pharmacy medicines.</p>
+                </div>
+
+                <button class="primary-btn" id="addMedicineBtn">
+                    <i class="fa-solid fa-plus"></i> Add Medicine
+                </button>
+            </div>
+
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>All Medicines</h3>
+                        <p>Complete list of pharmacy products</p>
+                    </div>
+                    <span id="medicineCount">0 Medicines</span>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="medicineSearch" placeholder="Search medicines...">
+                    </div>
+
+                    <select id="medicineCategory" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="Pain Relief">Pain Relief</option>
+                        <option value="Antibiotics">Antibiotics</option>
+                        <option value="Vitamins">Vitamins</option>
+                        <option value="First Aid">First Aid</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medicine ID</th>
+                                <th>Medicine Name</th>
+                                <th>Category</th>
+                                <th>Price (KES)</th>
+                                <th>Quantity</th>
+                                <th>Expiry Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="medicinesTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-message">Loading medicines...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <p>&copy; 2026 Imran Pharmacy. All rights reserved.</p>
+                <p>Medicine Management</p>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD / EDIT MEDICINE MODAL -->
+<div class="modal-overlay" id="medicineModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h3 id="medicineModalTitle">Add New Medicine</h3>
+                <p>Enter medicine information below.</p>
+            </div>
+            <button class="modal-close" id="closeMedicineModal" aria-label="Close">&times;</button>
+        </div>
+
+        <form id="medicineForm">
+            <input type="hidden" id="medicineId">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="medicineName">Medicine Name</label>
+                    <input type="text" id="medicineName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicineCategoryInput">Category</label>
+                    <select id="medicineCategoryInput" required>
+                        <option value="">Select Category</option>
+                        <option value="Pain Relief">Pain Relief</option>
+                        <option value="Antibiotics">Antibiotics</option>
+                        <option value="Vitamins">Vitamins</option>
+                        <option value="First Aid">First Aid</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicinePrice">Price (KES)</label>
+                    <input type="number" id="medicinePrice" min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicineQuantity">Quantity</label>
+                    <input type="number" id="medicineQuantity" min="0" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="medicineExpiry">Expiry Date</label>
+                    <input type="date" id="medicineExpiry" required>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelMedicineBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Medicine</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
